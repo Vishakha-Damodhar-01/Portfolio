@@ -228,3 +228,273 @@
     transform: none;
   }
 }
+
+
+
+
+/* =============================================
+   WEBSITE-WIDE TYPOGRAPHY & READABILITY UPDATE
+   ============================================= */
+
+/* Navigation */
+.site-header nav {
+    color: #41463d;
+    font-size: 14px;
+}
+
+/* Small section labels and eyebrow text */
+.eyebrow,
+.section-kicker,
+.project-type {
+    font-size: 11px;
+    color: #586b35;
+}
+
+/* Hero section */
+.hero-lede {
+    color: #42483e;
+    font-size: 17px;
+}
+
+.hero-meta {
+    color: #555b50;
+    font-size: 12px;
+}
+
+/* Quick information strip */
+.quick-strip span {
+    color: #41483a;
+    font-size: 13px;
+}
+
+/* About section */
+.about-text p {
+    color: #41463d;
+    font-size: 15px;
+}
+
+.about-text .large-copy {
+    color: #252a22;
+}
+
+/* Skill tags */
+.skill-tags span,
+.project-tags span {
+    color: #424a38;
+    font-size: 11px;
+}
+
+/* Section descriptions */
+.split-heading > p {
+    color: #454b40;
+    font-size: 14px;
+}
+
+/* Experience section */
+.experience-body .card-topline {
+    color: #41473b;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.experience-body > p {
+    color: #343a30;
+    font-size: 14px;
+}
+
+.experience-body .muted {
+    color: #41473b;
+    font-size: 14px;
+    line-height: 1.85;
+}
+
+.experience-body h3 {
+    color: #20231f;
+}
+
+/* Projects section */
+.project-info p {
+    color: #42483e;
+    font-size: 14px;
+    line-height: 1.85;
+}
+
+.project-type {
+    color: #586b35;
+}
+
+.section-footnote {
+    color: #555b50;
+    font-size: 12px;
+}
+
+/* Achievements and gallery */
+.gallery-overlay small {
+    color: #f0f2eb;
+    font-size: 12px;
+}
+
+/* Research and publications */
+.research-panel p {
+    color: #e0e5d9;
+    font-size: 14px;
+}
+
+.publication-category {
+    color: #526a2e;
+    font-size: 11px;
+}
+
+.publication-journal {
+    color: #454b40;
+    font-size: 13px;
+}
+
+.publication-card > p:not(.publication-journal) {
+    color: #41473d;
+    font-size: 14px;
+    line-height: 1.85;
+}
+
+.publication-footer {
+    color: #50574b;
+    font-size: 12px;
+}
+
+/* Contact section */
+.contact-inner > div > p {
+    color: #e0e5da;
+    font-size: 15px;
+}
+
+.social-links {
+    color: #e0e5da;
+    font-size: 13px;
+}
+
+.contact-form label {
+    color: #edf0e8;
+    font-size: 13px;
+}
+
+.contact-form input,
+.contact-form textarea,
+.contact-form select {
+    font-size: 14px;
+}
+
+.form-note {
+    color: #d0d7c8;
+    font-size: 11px;
+}
+
+/* Footer */
+.footer {
+    color: #d0d5ca;
+    font-size: 12px;
+}
+
+/* Keep mobile readability comfortable */
+@media (max-width: 650px) {
+    .hero-lede {
+        font-size: 16px;
+    }
+
+    .about-text p,
+    .experience-body .muted,
+    .project-info p,
+    .publication-card > p:not(.publication-journal) {
+        font-size: 14px;
+    }
+}
+
+
+
+
+/* =========================================
+   PREMIUM WEBSITE-WIDE CARD ANIMATIONS
+   ========================================= */
+
+/* Smooth transitions for all main containers */
+.experience-card,
+.project-card,
+.publication-card,
+.contact-form,
+.about-photo,
+.research-art {
+    transition:
+        transform 0.35s ease,
+        box-shadow 0.35s ease,
+        border-color 0.35s ease;
+}
+
+/* Experience cards */
+.experience-card {
+    box-shadow: 0 5px 18px rgba(32, 35, 31, 0.025);
+}
+
+/* Project cards */
+.project-card {
+    box-shadow: 0 5px 18px rgba(32, 35, 31, 0.025);
+}
+
+/* Hover lift animation */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+
+    .experience-card:hover,
+    .project-card:hover,
+    .publication-card:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 16px 35px rgba(32, 35, 31, 0.10);
+    }
+
+    .experience-card:hover,
+    .project-card:hover {
+        border-color: #cbd8b6;
+    }
+
+    /* Image zoom animation */
+    .experience-photo img,
+    .project-image img,
+    .about-photo img,
+    .research-art img {
+        transition: transform 0.5s ease;
+    }
+
+    .experience-card:hover .experience-photo img,
+    .project-card:hover .project-image img,
+    .about-photo:hover img,
+    .research-art:hover img {
+        transform: scale(1.045);
+    }
+
+    /* Contact form subtle movement */
+    .contact-form:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 14px 35px rgba(0, 0, 0, 0.12);
+    }
+
+    /* Smooth button movement */
+    .button,
+    .round-link,
+    .text-link {
+        transition: all 0.3s ease;
+    }
+}
+
+/* Respect visitors who prefer reduced motion */
+@media (prefers-reduced-motion: reduce) {
+    .experience-card,
+    .project-card,
+    .publication-card,
+    .contact-form,
+    .about-photo,
+    .research-art,
+    .experience-photo img,
+    .project-image img,
+    .about-photo img,
+    .research-art img {
+        transition: none !important;
+        transform: none !important;
+    }
+}
