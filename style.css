@@ -498,3 +498,38 @@
         transform: none !important;
     }
 }
+
+
+/* =========================================
+   CONTACT FORM STATUS MESSAGE
+========================================= */
+
+.contact-form-status {
+    margin-top: 14px;
+    min-height: 22px;
+    font-size: 13px;
+    line-height: 1.6;
+    font-weight: 500;
+    transition: opacity 0.3s ease;
+}
+
+.contact-form-status:empty {
+    display: none;
+}
+
+.contact-form-status.sending {
+    color: #777777;
+}
+
+.contact-form-status.success {
+    color: #16834a;
+}
+
+.contact-form-status.error {
+    color: #c0392b;
+}
+
+.contact-form button:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+}

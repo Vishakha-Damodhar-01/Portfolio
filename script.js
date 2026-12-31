@@ -79,123 +79,139 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
     // ------------------------------------------------
-    // 4. CONTACT FORM
-    // ------------------------------------------------
+// 4. CONTACT FORM
+// ------------------------------------------------
 
-    const form = document.getElementById("contactForm");
+const form = document.getElementById("contactForm");
+const formStatus = document.getElementById("formStatus");
 
-    if (form) {
+if (form) {
 
-        form.addEventListener("submit", async (event) => {
+    form.addEventListener("submit", async (event) => {
 
-            // Prevent browser from submitting the form normally.
-            event.preventDefault();
+        event.preventDefault();
 
-            const submitButton = form.querySelector(
-                'button[type="submit"]'
-            );
-
-            if (!submitButton) {
-                console.error("Submit button not found.");
-                return;
-            }
-
-            const originalText = submitButton.innerHTML;
-
-            // Collect form values.
-            const data = {
-                name: form.elements["name"].value.trim(),
-                email: form.elements["email"].value.trim(),
-                topic: form.elements["topic"].value.trim(),
-                message: form.elements["message"].value.trim()
-            };
-
-
-            // Validate fields.
-            if (
-                !data.name ||
-                !data.email ||
-                !data.topic ||
-                !data.message
-            ) {
-
-                alert("Please complete all fields.");
-                return;
-
-            }
-
-
-            // Prevent multiple submissions.
-            submitButton.disabled = true;
-            submitButton.textContent = "Sending...";
-
-
-            try {
-
-                console.log("Sending enquiry to:", API_URL);
-
-                const response = await fetch(
-                    `${API_URL}/api/contact`,
-                    {
-                        method: "POST",
-
-                        headers: {
-                            "Content-Type": "application/json"
-                        },
-
-                        body: JSON.stringify(data)
-                    }
-                );
-
-
-                const result = await response.json();
-
-                console.log("Backend response:", result);
-
-
-                if (!response.ok) {
-
-                    throw new Error(
-                        result.message ||
-                        "Unable to send your message."
-                    );
-
-                }
-
-
-                // Successful submission.
-                alert(result.message);
-
-                form.reset();
-
-
-            } catch (error) {
-
-                console.error("Contact form error:", error);
-
-                alert(
-                    error.message ||
-                    "Unable to connect to the server. Please try again."
-                );
-
-
-            } finally {
-
-                // Restore submit button.
-                submitButton.disabled = false;
-                submitButton.innerHTML = originalText;
-
-            }
-
-        });
-
-    } else {
-
-        console.error(
-            "Contact form with id='contactForm' was not found."
+        const submitButton = form.querySelector(
+            'button[type="submit"]'
         );
 
-    }
+        if (!submitButton) {
+            console.error("Submit button not found.");
+            return;
+        }
+
+        const originalText = submitButton.innerHTML;
+
+        // Clear previous status.
+        if (formStatus) {
+            formStatus.textContent = "";
+            formStatus.className = "contact-form-status";
+        }
+
+        // Collect form values.
+        const data = {
+            name: form.elements["name"].value.trim(),
+            email: form.elements["email"].value.trim(),
+            topic: form.elements["topic"].value.trim(),
+            message: form.elements["message"].value.trim()
+        };
+
+        // Validate fields.
+        if (
+            !data.name ||
+            !data.email ||
+            !data.topic ||
+            !data.message
+        ) {
+
+            if (formStatus) {
+                formStatus.textContent =
+                    "Please complete all fields.";
+
+                formStatus.classList.add("error");
+            }
+
+            return;
+        }
+
+        // Show sending state.
+        submitButton.disabled = true;
+        submitButton.textContent = "Sending...";
+
+        if (formStatus) {
+            formStatus.textContent = "Sending your message...";
+            formStatus.classList.add("sending");
+        }
+
+        try {
+
+            console.log("Sending enquiry to:", API_URL);
+
+            const response = await fetch(
+                `${API_URL}/api/contact`,
+                {
+                    method: "POST",
+
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+
+                    body: JSON.stringify(data)
+                }
+            );
+
+            const result = await response.json();
+
+            console.log("Backend response:", result);
+
+            if (!response.ok) {
+                throw new Error(
+                    result.message ||
+                    "Unable to send your message."
+                );
+            }
+
+            // Successful submission.
+            form.reset();
+
+            if (formStatus) {
+                formStatus.textContent =
+                    "✓ Your message has been sent successfully! I'll get back to you soon.";
+
+                formStatus.className =
+                    "contact-form-status success";
+            }
+
+        } catch (error) {
+
+            console.error("Contact form error:", error);
+
+            if (formStatus) {
+                formStatus.textContent =
+                    error.message ||
+                    "Unable to connect to the server. Please try again.";
+
+                formStatus.className =
+                    "contact-form-status error";
+            }
+
+        } finally {
+
+            // Restore submit button.
+            submitButton.disabled = false;
+            submitButton.innerHTML = originalText;
+
+        }
+
+    });
+
+} else {
+
+    console.error(
+        "Contact form with id='contactForm' was not found."
+    );
+
+}
 
 
     // ------------------------------------------------
