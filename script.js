@@ -13,8 +13,16 @@ const YOUR_EMAIL = "vishakhadamodhar.gcp@gmail.com";
 
 const LOCAL_API_URL = "http://127.0.0.1:5000";
 
+
+//here added the BAckend url
+
+// const PRODUCTION_API_URL =
+//     "https://YOUR-RENDER-SERVICE.onrender.com";
+
 const PRODUCTION_API_URL =
-    "https://YOUR-RENDER-SERVICE.onrender.com";
+    "https://vishakha-portfolio-g7g9.onrender.com/";   
+
+    
 
 // Automatically select the correct backend.
 const API_URL =
