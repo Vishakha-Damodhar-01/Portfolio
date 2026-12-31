@@ -19,8 +19,7 @@ I enjoy working across software development, backend engineering, and AI-driven 
 - Research & Innovation
 
 ### Connect With Me
-- **Email:** vishakhadamodhar.gcp@gmail.com
 - **GitHub:** [Vishakha-Damodhar-01](https://github.com/Vishakha-Damodhar-01)
-- **LinkedIn:** [Connect with me](YOUR_LINKEDIN_URL)
+- **LinkedIn:** [Connect with me]([YOUR_LINKEDIN_URL](https://www.linkedin.com/in/vishakha-damodhar/))
 
 *Always learning, building, and growing as an engineer.*
