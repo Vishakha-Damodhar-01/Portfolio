@@ -1,89 +1,269 @@
-const menuToggle = document.getElementById("menuToggle");
-const nav = document.getElementById("nav");
-menuToggle.addEventListener("click", () => nav.classList.toggle("open"));
-nav.querySelectorAll("a").forEach(link => link.addEventListener("click", () => nav.classList.remove("open")));
-document.getElementById("year").textContent = new Date().getFullYear();
 
-// Replace this with your real email address before publishing.
-const YOUR_EMAIL = "vishakhadamodhar18@gmail.com";
-const emailLink = document.getElementById("emailLink");
-emailLink.href = `mailto:${YOUR_EMAIL}`;
-emailLink.textContent = YOUR_EMAIL;
+"use strict";
 
-// const form = document.getElementById("contactForm");
-// form.addEventListener("submit", event => {
-//   event.preventDefault();
-//   const data = new FormData(form);
-//   const subject = encodeURIComponent(`Portfolio enquiry: ${data.get("topic")}`);
-//   const body = encodeURIComponent(
-//     `Name: ${data.get("name")}\nEmail: ${data.get("email")}\nTopic: ${data.get("topic")}\n\nMessage:\n${data.get("message")}`
-//   );
-//   window.location.href = `mailto:${YOUR_EMAIL}?subject=${subject}&body=${body}`;
-// });
+// ==================================================
+// PORTFOLIO CONFIGURATION
+// ==================================================
+
+const YOUR_EMAIL = "vishakhadamodhar.gcp@gmail.com";
+
+// Local development and deployed backend URLs.
+// Replace the Render URL below with your actual URL
+// after your backend is deployed.
+
+const LOCAL_API_URL = "http://127.0.0.1:5000";
+
+const PRODUCTION_API_URL =
+    "https://YOUR-RENDER-SERVICE.onrender.com";
+
+// Automatically select the correct backend.
+const API_URL =
+    window.location.hostname === "localhost" ||
+    window.location.hostname === "127.0.0.1"
+        ? LOCAL_API_URL
+        : PRODUCTION_API_URL;
 
 
+// ==================================================
+// INITIALIZE PORTFOLIO
+// ==================================================
 
-const API_URL = "http://127.0.0.1:5000";
+document.addEventListener("DOMContentLoaded", () => {
 
-const form = document.getElementById("contactForm");
+    // ------------------------------------------------
+    // 1. MOBILE NAVIGATION
+    // ------------------------------------------------
 
-form.addEventListener("submit", async (event) => {
-    event.preventDefault();
+    const menuToggle = document.getElementById("menuToggle");
+    const nav = document.getElementById("nav");
 
-    const submitButton = form.querySelector(
-        'button[type="submit"]'
-    );
+    if (menuToggle && nav) {
 
-    const originalText = submitButton.innerText;
-
-    const data = {
-        name: form.elements["name"].value.trim(),
-        email: form.elements["email"].value.trim(),
-        topic: form.elements["topic"].value,
-        message: form.elements["message"].value.trim()
-    };
-
-    submitButton.disabled = true;
-    submitButton.innerText = "Sending...";
-
-    try {
-        const response = await fetch(`${API_URL}/api/contact`, {
-            method: "POST",
-            headers: {
-                "Content-Type": "application/json"
-            },
-            body: JSON.stringify(data)
+        menuToggle.addEventListener("click", () => {
+            nav.classList.toggle("open");
         });
 
-        const result = await response.json();
+        nav.querySelectorAll("a").forEach(link => {
 
-        if (!response.ok) {
-            throw new Error(result.message || "Unable to send message.");
+            link.addEventListener("click", () => {
+                nav.classList.remove("open");
+            });
+
+        });
+    }
+
+
+    // ------------------------------------------------
+    // 2. AUTOMATIC COPYRIGHT YEAR
+    // ------------------------------------------------
+
+    const yearElement = document.getElementById("year");
+
+    if (yearElement) {
+        yearElement.textContent = new Date().getFullYear();
+    }
+
+
+    // ------------------------------------------------
+    // 3. EMAIL LINK
+    // ------------------------------------------------
+
+    const emailLink = document.getElementById("emailLink");
+
+    if (emailLink) {
+
+        emailLink.href = `mailto:${YOUR_EMAIL}`;
+        emailLink.textContent = YOUR_EMAIL;
+
+    }
+
+
+    // ------------------------------------------------
+    // 4. CONTACT FORM
+    // ------------------------------------------------
+
+    const form = document.getElementById("contactForm");
+
+    if (form) {
+
+        form.addEventListener("submit", async (event) => {
+
+            // Prevent browser from submitting the form normally.
+            event.preventDefault();
+
+            const submitButton = form.querySelector(
+                'button[type="submit"]'
+            );
+
+            if (!submitButton) {
+                console.error("Submit button not found.");
+                return;
+            }
+
+            const originalText = submitButton.innerHTML;
+
+            // Collect form values.
+            const data = {
+                name: form.elements["name"].value.trim(),
+                email: form.elements["email"].value.trim(),
+                topic: form.elements["topic"].value.trim(),
+                message: form.elements["message"].value.trim()
+            };
+
+
+            // Validate fields.
+            if (
+                !data.name ||
+                !data.email ||
+                !data.topic ||
+                !data.message
+            ) {
+
+                alert("Please complete all fields.");
+                return;
+
+            }
+
+
+            // Prevent multiple submissions.
+            submitButton.disabled = true;
+            submitButton.textContent = "Sending...";
+
+
+            try {
+
+                console.log("Sending enquiry to:", API_URL);
+
+                const response = await fetch(
+                    `${API_URL}/api/contact`,
+                    {
+                        method: "POST",
+
+                        headers: {
+                            "Content-Type": "application/json"
+                        },
+
+                        body: JSON.stringify(data)
+                    }
+                );
+
+
+                const result = await response.json();
+
+                console.log("Backend response:", result);
+
+
+                if (!response.ok) {
+
+                    throw new Error(
+                        result.message ||
+                        "Unable to send your message."
+                    );
+
+                }
+
+
+                // Successful submission.
+                alert(result.message);
+
+                form.reset();
+
+
+            } catch (error) {
+
+                console.error("Contact form error:", error);
+
+                alert(
+                    error.message ||
+                    "Unable to connect to the server. Please try again."
+                );
+
+
+            } finally {
+
+                // Restore submit button.
+                submitButton.disabled = false;
+                submitButton.innerHTML = originalText;
+
+            }
+
+        });
+
+    } else {
+
+        console.error(
+            "Contact form with id='contactForm' was not found."
+        );
+
+    }
+
+
+    // ------------------------------------------------
+    // 5. IMAGE GALLERY LIGHTBOX
+    // ------------------------------------------------
+
+    const lightbox = document.getElementById("lightbox");
+
+    const lightboxImage =
+        document.getElementById("lightboxImage");
+
+    const closeButton =
+        document.getElementById("closeLightbox");
+
+
+    if (lightbox && lightboxImage && closeButton) {
+
+        document.querySelectorAll("[data-lightbox]").forEach(item => {
+
+            item.addEventListener("click", () => {
+
+                const img = item.querySelector("img");
+
+                if (!img || img.style.display === "none") {
+                    return;
+                }
+
+                lightboxImage.src = item.dataset.lightbox;
+
+                lightbox.classList.add("open");
+
+            });
+
+        });
+
+
+        function closeLightbox() {
+
+            lightbox.classList.remove("open");
+
+            lightboxImage.src = "";
+
         }
 
-        alert(result.message);
-        form.reset();
 
-    } catch (error) {
-        alert(error.message || "Something went wrong. Please try again.");
-    } finally {
-        submitButton.disabled = false;
-        submitButton.innerText = originalText;
+        closeButton.addEventListener("click", closeLightbox);
+
+
+        lightbox.addEventListener("click", event => {
+
+            if (event.target === lightbox) {
+                closeLightbox();
+            }
+
+        });
+
+
+        document.addEventListener("keydown", event => {
+
+            if (event.key === "Escape") {
+                closeLightbox();
+            }
+
+        });
+
     }
-});
 
-// Click gallery images to view a larger version.
-const lightbox = document.getElementById("lightbox");
-const lightboxImage = document.getElementById("lightboxImage");
-document.querySelectorAll("[data-lightbox]").forEach(item => {
-  item.addEventListener("click", () => {
-    const img = item.querySelector("img");
-    if (!img || img.style.display === "none") return;
-    lightboxImage.src = item.dataset.lightbox;
-    lightbox.classList.add("open");
-  });
+
+    console.log("Portfolio JavaScript initialized successfully.");
+
 });
-function closeLightbox() { lightbox.classList.remove("open"); lightboxImage.src = ""; }
-document.getElementById("closeLightbox").addEventListener("click", closeLightbox);
-lightbox.addEventListener("click", e => { if (e.target === lightbox) closeLightbox(); });
-document.addEventListener("keydown", e => { if (e.key === "Escape") closeLightbox(); });
